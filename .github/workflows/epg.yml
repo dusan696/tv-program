@@ -1,0 +1,50 @@
+name: TV program
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # každý deň o 3:00 UTC
+  workflow_dispatch:       # aj ručné spustenie tlačidlom
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: iptv-org/epg
+          path: epg
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalácia
+        run: cd epg && npm install
+
+      - name: Výber staníc
+        run: python3 filter_channels.py
+
+      - name: Stiahnutie programu (CZ)
+        continue-on-error: true
+        run: cd epg && npm run grab --- --channels=../work/cz.channels.xml --output=../work/cz.xml --days=2
+
+      - name: Stiahnutie programu (SK)
+        continue-on-error: true
+        run: cd epg && npm run grab --- --channels=../work/sk.channels.xml --output=../work/sk.xml --days=2
+
+      - name: Spojenie a zabalenie
+        run: python3 merge.py
+
+      - name: Uloženie
+        run: |
+          git config user.name "epg-bot"
+          git config user.email "epg-bot@users.noreply.github.com"
+          git add guide.xml.gz report.txt
+          git commit -m "Aktualizácia programu" || echo "bez zmeny"
+          git push
