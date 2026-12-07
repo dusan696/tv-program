@@ -2,8 +2,8 @@ name: TV program
 
 on:
   schedule:
-    - cron: "0 3 * * *"   # každý deň o 3:00 UTC
-  workflow_dispatch:       # aj ručné spustenie tlačidlom
+    - cron: "0 3 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,6 +12,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      NODE_OPTIONS: "--tls-cipher-list=DEFAULT@SECLEVEL=0"
     steps:
       - uses: actions/checkout@v4
 
@@ -30,13 +32,17 @@ jobs:
       - name: Výber staníc
         run: python3 filter_channels.py
 
-      - name: Stiahnutie programu (CZ)
+      - name: Program z m.tv.sms.cz
         continue-on-error: true
-        run: cd epg && npm run grab --- --channels=../work/cz.channels.xml --output=../work/cz.xml --days=2
+        run: cd epg && npm run grab --- --channels=../work/a.channels.xml --output=../work/a.xml --days=2
 
-      - name: Stiahnutie programu (SK)
+      - name: Program z mujtvprogram.cz
         continue-on-error: true
-        run: cd epg && npm run grab --- --channels=../work/sk.channels.xml --output=../work/sk.xml --days=2
+        run: cd epg && npm run grab --- --channels=../work/b.channels.xml --output=../work/b.xml --days=2
+
+      - name: Program z webtv.sk
+        continue-on-error: true
+        run: cd epg && npm run grab --- --channels=../work/c.channels.xml --output=../work/c.xml --days=2
 
       - name: Spojenie a zabalenie
         run: python3 merge.py
