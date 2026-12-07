@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(__file__))
 from names import WANTED, norm
 
-SOURCES = {"cz": "m.tv.sms.cz", "sk": "webtv.sk"}
+SOURCES = {"a": "m.tv.sms.cz", "b": "mujtvprogram.cz", "c": "webtv.sk"}
 os.makedirs("work", exist_ok=True)
 report = []
 for key, site in SOURCES.items():
