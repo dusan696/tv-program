@@ -1,8 +1,8 @@
 m.tv.sms.cz: vybraných staníc 43
 mujtvprogram.cz: vybraných staníc 48
 webtv.sk: vybraných staníc 31
-work/b.xml: nových relácií 2427, nepoužiteľných 0
+work/b.xml: nových relácií 2424, nepoužiteľných 0
 work/a.xml: nových relácií 0, nepoužiteľných 1922
 work/c.xml: nových relácií 0, nepoužiteľných 0
-Spolu staníc 58, relácií 2427
+Spolu staníc 58, relácií 2424
 Stanice: amc, axn, axnblack, axnwhite, barrandovkrimi, canal+action, cinemax, cinemax2, cnnprimanews, csfilm, cshorror, ct1, ct2, ct24, ctart, ctd, dajto, doma, dvojka, epicdrama, film+, filmeurope, filmeurope+, hbo, hbo2, hbo3, jednotka, joj, joj24, jojcinema, jojfamily, jojplus, kanal1, kinobarrandov, markiza, markizainternational, markizaklasik, markizakrimi, nova, novaaction, novacinema, novafun, novainternational, novakrimi, novalady, prima, primacool, primakrimi, primalove, primamax, primashow, primastar, relax, rtvs24, story4, ta3, tvbarrandov, warnertv
